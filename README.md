@@ -144,5 +144,6 @@ chmod +x backup.sh
 
 ---
 
-Mini-projet documenté par Imad – prêt à être cloné et déployé.
+Mini-projet documenté par Imad .
+
 
