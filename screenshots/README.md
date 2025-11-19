@@ -2,9 +2,10 @@
 
 Déposez ici les preuves du mini-projet :
 
-- `nginx_page.png`
-- `terminal_setup.png`
-- `backup_test.png`
+- `web_page.png`
+- `terminal.png`
+- `backup.png`
 
 Ces fichiers doivent être de vraies captures (formats PNG ou JPG). Remplacez cette note après l'import.
+
 
