@@ -1,48 +1,63 @@
-# 🌐 Mini-Projet : Serveur Web Linux + Monitoring
+<div align="center">
 
-![Linux](https://img.shields.io/badge/OS-Linux-blue?logo=linux)
-![Nginx](https://img.shields.io/badge/Server-Nginx-green?logo=nginx)
-![Bash](https://img.shields.io/badge/Script-Bash-lightgrey?logo=gnu-bash)
-![UFW](https://img.shields.io/badge/Security-UFW-orange)
-![Monitoring](https://img.shields.io/badge/Monitoring-htop-success)
-![Status](https://img.shields.io/badge/Project-Completed-brightgreen)
+# Serveur Web Linux et Monitoring
 
-**Auteur : Imad**
+**Mini-projet d’administration système sous Ubuntu : serveur Nginx, pare-feu UFW, supervision avec htop et sauvegarde automatique en Bash**
 
-Mini-projet d’administration système sous Ubuntu : installation d’un serveur web (Nginx), sécurisation via UFW, ajout d’outils de monitoring (htop) et script de sauvegarde automatique.
+![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04_LTS-E95420?logo=ubuntu&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-serveur_web-009639?logo=nginx&logoColor=white)
+![UFW](https://img.shields.io/badge/UFW-pare--feu-orange)
+![htop](https://img.shields.io/badge/htop-monitoring-success)
+![Bash](https://img.shields.io/badge/Bash-script-4EAA25?logo=gnubash&logoColor=white)
 
----
+<br>
 
-## 🎯 Objectif
+<img src="screenshots/page-nginx.jpg" alt="Page HTML servie par Nginx" width="80%">
 
-Déployer un serveur web Linux complet avec :
-
-- Installation et vérification de Nginx.
-- Création d’une page HTML personnalisée.
-- Lecture proactive des journaux système et applicatifs.
-- Installation d’outils de monitoring.
-- Mise en place d’un firewall UFW limité au strict nécessaire.
-- Script de sauvegarde automatique en Bash.
-- Tests finaux accompagnés de captures d’écran.
-
-Ce projet consolide les bases d’administration système Linux.
+</div>
 
 ---
 
-## 🧰 Technologies utilisées
+## Sommaire
 
-- Ubuntu Server (22.04 LTS recommandé)
-- Nginx
-- UFW
-- htop
-- Bash scripting
-- tar / gzip
+- [Objectif](#objectif)
+- [Technologies](#technologies)
+- [Mise en place pas à pas](#mise-en-place-pas-à-pas)
+- [Captures](#captures)
+- [Vérifications](#vérifications)
+- [Structure du dépôt](#structure-du-dépôt)
+- [Auteur](#auteur)
 
 ---
 
-## 📌 Étapes du projet
+## Objectif
 
-### 1️⃣ Installation de Nginx
+Déployer et sécuriser un serveur web Linux complet :
+
+- installer et vérifier **Nginx** ;
+- publier une page HTML personnalisée ;
+- lire les journaux système et applicatifs ;
+- superviser les ressources avec **htop** ;
+- limiter les accès réseau avec **UFW** ;
+- sauvegarder le site avec un **script Bash** horodaté.
+
+---
+
+## Technologies
+
+| Domaine | Outils |
+| --- | --- |
+| Système | Ubuntu Server 22.04 LTS (ou plus récent) |
+| Serveur web | Nginx |
+| Sécurité | UFW |
+| Supervision | htop, `journalctl`, journaux Nginx |
+| Sauvegarde | Bash, `tar`, `gzip` |
+
+---
+
+## Mise en place pas à pas
+
+### 1. Installer Nginx
 
 ```bash
 sudo apt update
@@ -50,21 +65,17 @@ sudo apt install nginx -y
 systemctl status nginx
 ```
 
-### 2️⃣ Déploiement de la page HTML
-
-- Chemin par défaut : `/var/www/html/`
-- Création du fichier :
+### 2. Publier la page HTML
 
 ```bash
-sudo tee /var/www/html/index.html < html/index.html
+git clone https://github.com/JENNAH-IMAD/Serveur-Web-Linux-Monitoring.git
+cd Serveur-Web-Linux-Monitoring
+sudo cp html/index.html /var/www/html/index.html
 ```
 
-- Test dans le navigateur : `http://127.0.0.1`
+Ouvrez ensuite **http://127.0.0.1** dans le navigateur.
 
-📸 Capture : affichage dans le navigateur  
-![Page Web](screenshots/webpage.png)
-
-### 3️⃣ Vérification des logs
+### 3. Consulter les journaux
 
 ```bash
 sudo tail -f /var/log/nginx/access.log
@@ -72,78 +83,77 @@ sudo tail -f /var/log/nginx/error.log
 sudo journalctl -xe
 ```
 
-### 4️⃣ Installation du monitoring (htop)
+### 4. Superviser les ressources
 
 ```bash
 sudo apt install htop -y
 htop
 ```
 
-### 5️⃣ Configuration du firewall UFW
+### 5. Configurer le pare-feu
+
+Autorisez SSH avant d’activer UFW pour ne pas couper une session à distance.
 
 ```bash
-sudo ufw enable
-sudo ufw allow 'Nginx HTTP'
 sudo ufw allow OpenSSH
+sudo ufw allow 'Nginx HTTP'
+sudo ufw enable
 sudo ufw status
 ```
 
-### 6️⃣ Script de sauvegarde automatique
+### 6. Sauvegarder le site
+
+Le script `backup.sh` archive `/var/www/html` dans `~/backups/backup-AAAA-MM-JJ-HH-MM-SS.tar.gz`.
 
 ```bash
 chmod +x backup.sh
 ./backup.sh
 ```
 
-📸 Résultat du backup  
-![Backup Result](screenshots/backup.png)
+Pour une sauvegarde quotidienne à 2 h, ajoutez une tâche cron avec `crontab -e` :
 
-### 7️⃣ Terminal & supervision
-
-- `htop` pour visualiser les ressources.
-- `ufw status` pour valider la sécurité.
-
-📸 Exemple de terminal  
-![Terminal Setup](screenshots/terminal.png)
+```cron
+0 2 * * * /chemin/vers/backup.sh
+```
 
 ---
 
-## 📁 Structure recommandée
+## Captures
 
-```
+| Script de sauvegarde | Exécution de la sauvegarde |
+| :---: | :---: |
+| <img src="screenshots/backup.png" alt="Script backup.sh dans nano" width="100%"> | <img src="screenshots/terminal.png" alt="Résultat de la sauvegarde dans le terminal" width="100%"> |
+
+| Page servie sur la machine virtuelle |
+| :---: |
+| <img src="screenshots/webpage.png" alt="Page affichée dans Firefox sur la VM Ubuntu" width="80%"> |
+
+---
+
+## Vérifications
+
+| Test | Résultat attendu |
+| --- | --- |
+| `curl http://127.0.0.1` | La page contient « Backup Test - Imad » |
+| `sudo ufw status` | Les règles `OpenSSH` et `Nginx HTTP` sont actives |
+| `./backup.sh` | Une archive `backup-<date>.tar.gz` apparaît dans `~/backups` |
+| `systemctl status nginx` | Le service est `active (running)` |
+
+---
+
+## Structure du dépôt
+
+```text
 .
 ├── README.md
-├── backup.sh
+├── backup.sh          # Sauvegarde horodatée de /var/www/html
 ├── html/
-│   └── index.html
-└── screenshots/
-    ├── webpage.png
-    ├── terminal.png
-    └── backup.png
+│   └── index.html     # Page publiée par Nginx
+└── screenshots/       # Captures du projet
 ```
 
 ---
 
-## ✅ Résultat final
+## Auteur
 
-- Serveur Nginx opérationnel.
-- Page HTML fonctionnelle.
-- Monitoring en place avec htop.
-- Firewall UFW verrouillé.
-- Script de backup automatisé.
-- Documentation professionnelle avec captures d’écran.
-- Projet prêt pour GitHub 🚀
-
----
-
-## 🔎 Tests rapides
-
-1. `curl http://127.0.0.1` doit afficher “Backup Test - Imad”.
-2. `sudo ufw status` doit inclure `OpenSSH` et `Nginx HTTP`.
-3. `./backup.sh` doit générer `~/backups/backup-YYYY-MM-DD-HH-MM-SS.tar.gz`.
-
----
-
-Mini-projet documenté par Imad .
-
-
+**Imad Jennah** · [GitHub](https://github.com/JENNAH-IMAD) · [LinkedIn](https://www.linkedin.com/in/imad-jennah/)
